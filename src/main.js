@@ -15,6 +15,7 @@ import { ANIMATION_MS, createPiecesView } from './render/piecesView.js';
 import { createScene } from './render/scene.js';
 import { createHumanPlayer } from './players/human.js';
 import { PLAYER_KINDS } from './players/index.js';
+import { drawBandDiagram } from './ui/bandDiagram.js';
 import { createNotationPanel } from './ui/notationPanel.js';
 
 // The game used to be called Chessir; carry saved settings over to the new key names.
@@ -305,10 +306,20 @@ const KEY_STEPS = {
   Home: () => goTo(0),
   End: () => goTo(history.length - 1),
 };
+
+const rules = $('rules');
+drawBandDiagram($('rules-bands'));
+$('rules-open').addEventListener('click', () => rules.showModal());
+// A tap on the dimmed backdrop outside the panel closes it, as on most phone sheets.
+rules.addEventListener('click', (event) => {
+  if (event.target === rules) rules.close();
+});
+
 document.addEventListener('keydown', (event) => {
   const step = KEY_STEPS[event.key];
   if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target.closest?.('select, input, textarea')) return;
+  if (rules.open) return;
   event.preventDefault();
   step();
 });
