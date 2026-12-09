@@ -77,6 +77,12 @@ As a human:
   counter-clockwise or clockwise (as seen from White's side). If the turn is not allowed, the
   reason appears under the buttons.
 - Drag to orbit the camera, scroll or pinch to zoom.
+- **Rules** next to **New game** opens a summary of everything roundabout mode adds to chess:
+  the bands, when a band can't turn, what rotations change, and how they are written.
+
+| Rules, desktop                                                    | Rules, phone                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![The rules panel open over the game](docs/screenshots/rules.png) | ![The rules panel on a phone](docs/screenshots/rules-mobile.png) |
 
 ### Piece sets
 
@@ -245,6 +251,7 @@ attackers around too much for it to mean anything, so it was dropped.
 - [x] Step through the game record and replay from any earlier position
 - [x] Captured pieces beside the board, sorted by value, with the material difference
 - [x] Synthesized sounds for moves, captures, check, mate and rotations, with a mute button
+- [x] In-game rules panel for roundabout mode
 
 ## Development
 
@@ -279,7 +286,9 @@ Code style is enforced by [ESLint](https://eslint.org/) (correctness) and
   oscillators and noise, `soundFor.js` picks the sound for a turn, `player.js` plays it and
   remembers the mute choice. `docs/sounds/` holds recordings of each sound for reference only;
   the game does not load them.
-- `src/ui/` holds page widgets outside the board, such as the moves panel.
+- `src/ui/` holds page widgets outside the board, such as the moves panel and the band diagram
+  in the rules panel. The rules text itself is plain HTML in `index.html`;
+  `tests/rulesText.test.js` checks its band sizes and notation examples against the code.
 - `src/players/` holds the players: `human.js` turns taps and button presses into actions,
   `greedy.js` is the greedy bot, `deep.js` runs the Deep bot in a Web Worker, and `index.js`
   lists what the side pickers offer. A new bot is a new file there plus one line in `index.js`.

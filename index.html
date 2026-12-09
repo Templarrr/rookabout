@@ -99,10 +99,121 @@
       <p id="band-note" hidden></p>
       <div id="promotion" class="promotion" hidden></div>
       <div class="game-controls">
+        <button id="rules-open" type="button" class="secondary" aria-haspopup="dialog">
+          Rules
+        </button>
         <button id="new-game" type="button" class="secondary">New game</button>
         <button id="sound-toggle" type="button" class="secondary"></button>
       </div>
     </div>
+    <dialog id="rules" class="rules" aria-labelledby="rules-title">
+      <header class="rules-header">
+        <h2 id="rules-title">Roundabout rules</h2>
+        <form method="dialog">
+          <button type="submit" class="secondary" aria-label="Close rules">✕</button>
+        </form>
+      </header>
+      <div class="rules-body">
+        <h3>Chess, plus one more kind of turn</h3>
+        <p>
+          Every rule of classic chess applies. Roundabout mode adds one option: on your turn,
+          instead of moving a piece, you may turn one band of the board by one square. Everything
+          below is what that changes.
+        </p>
+
+        <h3>The bands</h3>
+        <div id="rules-bands" class="rules-bands"></div>
+        <p>
+          The board is split into four square rings: <strong>A</strong> is the outer ring of 28
+          squares, then <strong>B</strong> with 20, <strong>C</strong> with 12 and
+          <strong>D</strong>, the 4 central squares. Golden lines on the board mark where one band
+          ends and the next begins.
+        </p>
+
+        <h3>Turning a band</h3>
+        <p>
+          A turn moves every piece on the band one square along the ring, clockwise or
+          counter-clockwise, all at once. Pieces never capture by riding a band: the whole ring
+          shifts together, so no two pieces meet.
+        </p>
+        <p>
+          To turn one, tap any square of that band, then press ↺ or ↻ at the bottom
+          (counter-clockwise or clockwise, as seen from White's side).
+        </p>
+
+        <h3>When a band can't turn</h3>
+        <ul>
+          <li>An empty band can't turn: that would be a pass.</li>
+          <li>
+            The band must hold at least one of your own pieces. A turn of yours never moves only
+            your opponent's pieces.
+          </li>
+          <li>
+            <strong>No undo:</strong> you may not turn a band if that would put every piece back
+            exactly where it stood before your opponent's last move. In practice, you can't turn a
+            band straight back right after your opponent turned it. Without this rule a game could
+            stall with the same two positions taking turns.
+          </li>
+          <li>
+            <strong>In check</strong>, the bands holding your king or a checking piece are locked.
+            You may still turn another band so that a piece lands between them.
+          </li>
+          <li>As with any move, a turn may never leave your own king in check.</li>
+        </ul>
+        <p>If a turn isn't allowed, the reason appears under the ↺ ↻ buttons.</p>
+
+        <h3>What rides along</h3>
+        <ul>
+          <li>
+            <strong>Castling</strong> is allowed only if neither the king nor that rook has ever
+            left its square, whether by a move or by riding a band.
+          </li>
+          <li>
+            <strong>Pawns</strong> always move toward the opponent's side. A pawn carried onto its
+            last rank stays a pawn and can't move until a band carries it off again; promotion
+            happens only by moving there.
+          </li>
+          <li>
+            <strong>En passant</strong> is possible only on the turn right after the double step:
+            turn a band instead and the chance is gone.
+          </li>
+          <li>
+            <strong>Bishops change colour.</strong> A band turn always moves a piece onto a square
+            of the other colour, so two bishops on the same colour are not a dead draw here. King
+            against king, king and bishop against king, and king and knight against king are still
+            drawn.
+          </li>
+          <li>
+            <strong>Repetition:</strong> which turns the no-undo rule blocks counts as part of the
+            position for threefold repetition.
+          </li>
+        </ul>
+
+        <h3>How turns are written</h3>
+        <p>
+          A band turn is the band's letter plus a direction. Each band is named after the first file
+          it covers (A covers file a, D covers d). <code>+</code> means the band's squares on that
+          file move toward higher rank numbers, <code>-</code> toward lower ones. Seen from White's
+          side, <code>+</code> is clockwise ↻ and <code>-</code> is counter-clockwise ↺.
+        </p>
+        <p>
+          So <code>A+</code> carries a rook on a1 up to a2, and <code>D-</code> turns the centre so
+          a piece on d5 goes to d4. A turn that gives check gets the usual <code>+</code>, as in
+          <code>A++</code> or <code>B-+</code>, and one that mates gets <code>#</code>, as in
+          <code>C+#</code>. A record reads like <code>1. e4 e5 2. Nf3 Nc6 3. A+ C-</code>.
+        </p>
+
+        <h3>Normal mode</h3>
+        <p>
+          Pick <strong>Normal</strong> in the <strong>Mode</strong> box at the top to play plain
+          chess: no band turns, and the golden lines and ↺ ↻ buttons are hidden.
+        </p>
+
+        <form method="dialog" class="rules-close">
+          <button type="submit">Got it</button>
+        </form>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
